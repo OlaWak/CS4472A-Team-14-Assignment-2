@@ -88,6 +88,70 @@ The nested graph structure is:
 A-P -> R -> X
 ```
 
+The complete control-flow graph is also shown below:
+
+```mermaid
+flowchart TD
+    N1[1: Method entry] --> N2{2: student?}
+
+    N2 -->|true| N3[3: Student branch]
+    N3 --> N5{5: amount < 100?}
+
+    N5 -->|true| N6{6: from < 1000?}
+    N6 -->|true| N7{7: to < 1000?}
+    N7 -->|true| SA[Student: 0.1%]
+    N7 -->|false| SB[Student: 0.05%]
+    N6 -->|false| N8{8: to < 1000?}
+    N8 -->|true| SC[Student: 0.5%]
+    N8 -->|false| SD[Student: 0.25%]
+
+    N5 -->|false| N9{9: from < 1000?}
+    N9 -->|true| N10{10: to < 1000?}
+    N10 -->|true| SE[Student: 0.05%]
+    N10 -->|false| SF[Student: 0.025%]
+    N9 -->|false| N11{11: to < 1000?}
+    N11 -->|true| SG[Student: 0.25%]
+    N11 -->|false| SH[Student: 0.125%]
+
+    N2 -->|false| N4[4: Non-student branch]
+    N4 --> N12{12: amount < 100?}
+
+    N12 -->|true| N13{13: from < 1000?}
+    N13 -->|true| N14{14: to < 1000?}
+    N14 -->|true| NI[Non-student: 0.2%]
+    N14 -->|false| NJ[Non-student: 0.1%]
+    N13 -->|false| N15{15: to < 1000?}
+    N15 -->|true| NK[Non-student: 1%]
+    N15 -->|false| NL[Non-student: 0.5%]
+
+    N12 -->|false| N16{16: from < 1000?}
+    N16 -->|true| N17{17: to < 1000?}
+    N17 -->|true| NM[Non-student: 0.1%]
+    N17 -->|false| NN[Non-student: 0.05%]
+    N16 -->|false| N18{18: to < 1000?}
+    N18 -->|true| NO[Non-student: 0.5%]
+    N18 -->|false| NP[Non-student: 0.25%]
+
+    SA --> R
+    SB --> R
+    SC --> R
+    SD --> R
+    SE --> R
+    SF --> R
+    SG --> R
+    SH --> R
+    NI --> R
+    NJ --> R
+    NK --> R
+    NL --> R
+    NM --> R
+    NN --> R
+    NO --> R
+    NP --> R
+
+    R[fee = amount × feePercentage] --> X[return fee]
+```
+
 The independent-path count is the 16 leaf assignments, one for each combination
 of student/non-student, amount threshold, from-balance threshold, and
 to-balance threshold.
