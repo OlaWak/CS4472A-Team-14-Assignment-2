@@ -152,3 +152,34 @@ All eight failing cases expose the same fault:
   times the expected fee.
 
 The `mvn -B checkstyle:check` run passed with zero Checkstyle violations.
+
+### JUnit test results
+
+The test run produced two passing existing ATM tests, one passing withdrawal
+fee test, and eight failing student transfer basis-path tests. The transfer
+failures are expected in the `phase:tests` phase because the implementation
+uses incorrect student transfer fee percentages.
+
+| Test | Status |
+|---|---|
+| `atm.ATMTest.checkCorrectPINTest` | Passed |
+| `atm.ATMTest.checkIncorrectPINTest` | Passed |
+| `bank.utils.FeesCalculatorTest.withdrawalTest` | Passed |
+| `bank.utils.FeesCalculatorTest.studentTransferBasisPathTest...[1]` | Failed |
+| `bank.utils.FeesCalculatorTest.studentTransferBasisPathTest...[2]` | Failed |
+| `bank.utils.FeesCalculatorTest.studentTransferBasisPathTest...[3]` | Failed |
+| `bank.utils.FeesCalculatorTest.studentTransferBasisPathTest...[4]` | Failed |
+| `bank.utils.FeesCalculatorTest.studentTransferBasisPathTest...[5]` | Failed |
+| `bank.utils.FeesCalculatorTest.studentTransferBasisPathTest...[6]` | Failed |
+| `bank.utils.FeesCalculatorTest.studentTransferBasisPathTest...[7]` | Failed |
+| `bank.utils.FeesCalculatorTest.studentTransferBasisPathTest...[8]` | Failed |
+
+### JaCoCo coverage
+
+The JaCoCo report was informational and showed the following overall coverage:
+
+| Coverage type | Coverage |
+|---|---:|
+| Line | 7.1% |
+| Branch | 13.7% |
+| Method | 14.5% |
