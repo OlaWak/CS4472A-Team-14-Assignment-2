@@ -1,0 +1,154 @@
+# Assignment 2: White-Box Testing
+
+## Transfer: Basis Path Testing
+### Author: Sonia Sharma
+
+### Process and assumptions
+
+The control-flow graph and basis-path analysis cover
+`bank.utils.FeesCalculator.calculateTransferFee(amount, fromAccountBalance,
+toAccountBalance, student)`. The amount is in dollars. The two account
+balances are in dollars. Student status is a boolean.
+
+The implementation has a binary outer student decision. It then selects a
+binary amount branch and nested binary from/to-balance branches. Therefore,
+the transfer method has 16 basis paths: eight for student clients and eight
+for non-student clients. Student paths are assigned to Person 3, and
+non-student paths are assigned to Person 4. Both people use the same control-
+flow graph and split the leaf decisions only to avoid duplicating work.
+
+The `<` and `>=` predicates test the lower and upper sides of boundaries.
+This report uses `99.99` and `100.00` for the amount boundary and `999.99`
+and `1000.00` for both balance boundaries. The `otherwise` outcomes include
+exactly the complementary predicate values.
+
+### Control-flow graph
+
+The abstract nodes are:
+
+- `1`: method entry and read of inputs
+- `2`: `if (student)`
+- `3`: student branch / `4`: non-student branch
+- `5`: student `if (amount < 100)` / `12`: non-student `if (amount < 100)`
+- `6`: student low-amount `if (fromAccountBalance < 1000)`
+- `7`: student low-amount low-from `if (toAccountBalance < 1000)`
+- `8`: student low-amount high-from `if (toAccountBalance < 1000)`
+- `9`: student high-amount `if (fromAccountBalance < 1000)`
+- `10`: student high-amount low-from `if (toAccountBalance < 1000)`
+- `11`: student high-amount high-from `if (toAccountBalance < 1000)`
+- `13`: non-student low-amount `if (fromAccountBalance < 1000)`
+- `14`: non-student low-amount low-from `if (toAccountBalance < 1000)`
+- `15`: non-student low-amount high-from `if (toAccountBalance < 1000)`
+- `16`: non-student high-amount `if (fromAccountBalance < 1000)`
+- `17`: non-student high-amount low-from `if (toAccountBalance < 1000)`
+- `18`: non-student high-amount high-from `if (toAccountBalance < 1000)`
+- `A` through `P`: one assignment to `feePercentage` for each leaf outcome
+- `R`: `double fee = amount * feePercentage`
+- `X`: `return fee`
+
+The nested graph structure is:
+
+```text
+1 -> 2
+2 --student=true--> 3
+2 --student=false--> 4
+
+3 -> 5
+5 --amount<100--> 6
+5 --amount>=100--> 9
+6 --from<1000--> 7
+6 --from>=1000--> 8
+7 --to<1000--> A
+7 --to>=1000--> B
+8 --to<1000--> C
+8 --to>=1000--> D
+9 --from<1000--> 10
+9 --from>=1000--> 11
+10 --to<1000--> E
+10 --to>=1000--> F
+11 --to<1000--> G
+11 --to>=1000--> H
+
+4 -> 12
+12 --amount<100--> 13
+12 --amount>=100--> 16
+13 --from<1000--> 14
+13 --from>=1000--> 15
+14 --to<1000--> I
+14 --to>=1000--> J
+15 --to<1000--> K
+15 --to>=1000--> L
+16 --from<1000--> 17
+16 --from>=1000--> 18
+17 --to<1000--> M
+17 --to>=1000--> N
+18 --to<1000--> O
+18 --to>=1000--> P
+
+A-P -> R -> X
+```
+
+The independent-path count is the 16 leaf assignments, one for each combination
+of student/non-student, amount threshold, from-balance threshold, and
+to-balance threshold.
+
+### Student basis paths
+
+| Path | Student amount condition | From-balance condition | To-balance condition | Specification fee percentage | Basis test |
+|---|---|---|---|---:|---|
+| P3-1 | `amount < 100` | `from < 1000` | `to < 1000` | 0.001 | 99.99 / 999.99 / 999.99 |
+| P3-2 | `amount < 100` | `from < 1000` | `to >= 1000` | 0.0005 | 99.99 / 999.99 / 1000.00 |
+| P3-3 | `amount < 100` | `from >= 1000` | `to < 1000` | 0.005 | 99.99 / 1000.00 / 999.99 |
+| P3-4 | `amount < 100` | `from >= 1000` | `to >= 1000` | 0.0025 | 99.99 / 1000.00 / 1000.00 |
+| P3-5 | `amount >= 100` | `from < 1000` | `to < 1000` | 0.0005 | 100.00 / 999.99 / 999.99 |
+| P3-6 | `amount >= 100` | `from < 1000` | `to >= 1000` | 0.00025 | 100.00 / 999.99 / 1000.00 |
+| P3-7 | `amount >= 100` | `from >= 1000` | `to < 1000` | 0.0025 | 100.00 / 1000.00 / 999.99 |
+| P3-8 | `amount >= 100` | `from >= 1000` | `to >= 1000` | 0.00125 | 100.00 / 1000.00 / 1000.00 |
+
+### Person 3 JUnit test cases
+
+The parameterized method
+`studentTransferBasisPathTest` in `FeesCalculatorTest` executes
+`calculateTransferFee` once for every row. The tolerance is `0.000001` because
+fee calculations use Java `double` values.
+
+| Case | Amount | From balance | To balance | Expected fee percentage | Expected fee | Basis path | Result |
+|---|---:|---:|---:|---:|---:|---|---|
+| ST-1 | 99.99 | 999.99 | 999.99 | 0.001 | 0.09999 | P3-1 | Fail |
+| ST-2 | 99.99 | 999.99 | 1000.00 | 0.0005 | 0.049995 | P3-2 | Fail |
+| ST-3 | 99.99 | 1000.00 | 999.99 | 0.005 | 0.49995 | P3-3 | Fail |
+| ST-4 | 99.99 | 1000.00 | 1000.00 | 0.0025 | 0.249975 | P3-4 | Fail |
+| ST-5 | 100.00 | 999.99 | 999.99 | 0.0005 | 0.05 | P3-5 | Fail |
+| ST-6 | 100.00 | 999.99 | 1000.00 | 0.00025 | 0.025 | P3-6 | Fail |
+| ST-7 | 100.00 | 1000.00 | 999.99 | 0.0025 | 0.25 | P3-7 | Fail |
+| ST-8 | 100.00 | 1000.00 | 1000.00 | 0.00125 | 0.125 | P3-8 | Fail |
+
+### Actual failures from the local Maven run
+
+`mvn -B test` ran 11 tests and reported eight failures. The eight parameterized
+student invocations reported their actual fees as 10 times their expected
+specification fees:
+
+| Case | Actual fee | Difference from specification |
+|---|---:|---|
+| ST-1 | 0.9999 | code uses 0.01 instead of 0.001 |
+| ST-2 | 0.49995 | code uses 0.005 instead of 0.0005 |
+| ST-3 | 4.9995 | code uses 0.05 instead of 0.005 |
+| ST-4 | 2.49975 | code uses 0.025 instead of 0.0025 |
+| ST-5 | 0.50 | code uses 0.005 instead of 0.0005 |
+| ST-6 | 0.25 | code uses 0.0025 instead of 0.00025 |
+| ST-7 | 2.50 | code uses 0.025 instead of 0.0025 |
+| ST-8 | 1.25 | code uses 0.0125 instead of 0.00125 |
+
+### Fault localization
+
+All eight failing cases expose the same fault:
+
+- **Class and method:** `bank.utils.FeesCalculator.calculateTransferFee`
+- **Fault:** all eight student `feePercentage` assignments use constants that
+  are ten times larger than the specification percentages.
+- **Justification:** every student basis path reaches a leaf assignment that
+  does not match the specification oracle, and the observed fee is exactly ten
+  times the expected fee.
+
+The `mvn -B checkstyle:check` run passed with zero Checkstyle violations.
