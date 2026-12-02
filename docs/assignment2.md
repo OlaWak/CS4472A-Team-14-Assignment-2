@@ -51,5 +51,9 @@ All the paths and tests outlined below are for the non-student transfer fee calc
 
 ### JaCoCo Coverage
 
-
+| Type | Coverage |
+|---|---|
+| Line | 7.0% |
+| Branch | 13.2% |
+| Method | 14.5% |
 
