@@ -5,10 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 
 
-
 /**
  * White Box Tests for Deposits
- * Each test is correspond to a DU-Path (D1-D8)
+ * Each test is correspond to a DU-Path (DP1-DP8)
+ * Expected rate comes from the Assignment 2 deposit specification.
  */
 
 public class DepositDUPathTest{
