@@ -54,10 +54,8 @@ The local deposit test run executed eight tests: seven passed, one failed, and n
 
 ### JaCOCO Coverage
 
-The local JaCOCo report for `calculateDepositInterest` showed:
-
 | Type | Coverage |
 |---|---:|
-| Line | 100% (24/24) |
-| Branch | 100% |
-| Method | 100% (1/1) |
+| Line | 7.0% |
+| Branch | 13.2% |
+| Method | 14.5% |
