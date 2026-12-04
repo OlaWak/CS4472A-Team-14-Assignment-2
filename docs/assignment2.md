@@ -33,7 +33,7 @@ All the paths and tests outlined below are for the non-student transfer fee calc
 | NST-5 | 100.00 | 500.00 | 500.00 | 0.001 | 0.1 | 1.0 | P4-5 | Fail |
 | NST-6 | 100.00 | 500.00 | 1500.00 | 0.0005 | 0.05 | 0.5 | P4-6 | Fail |
 | NST-7 | 100.00 | 1500.00 | 500.00 | 0.005 | 0.5 | 5.0 | P4-7 | Fail |
-| NST-8 | 100.00 | 1500.00 | 1500.00 | 0.0025 | 0.25 | 0.5 | P4-8 | Fail |
+| NST-8 | 100.00 | 1500.00 | 1500.00 | 0.0025 | 0.25 | 5.5 | P4-8 | Fail |
 
 
 ### Fault Localization
