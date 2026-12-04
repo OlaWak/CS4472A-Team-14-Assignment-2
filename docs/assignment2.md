@@ -12,17 +12,16 @@ All the paths and tests outlined below are for the non-student transfer fee calc
 
 | Path | Amount condition | From-balance condition | To-balance condition | Specification fee percentage | Basis test (amount / from-balance / to-balance / expected fee)|
 |---|---|---|---|---:|---|
-| P4-1 | `amount < 100` | `from < 1000` | `to < 1000` | 0.001 | 50.00 / 500.00 / 500.00 / 0.1 |
-| P4-2 | `amount < 100` | `from < 1000` | `to >= 1000` | 0.0005 | 50.00 / 500.00 / 1500.00 / 0.05 |
-| P4-3 | `amount < 100` | `from >= 1000` | `to < 1000` | 0.005 | 50.00 / 1500.00 / 500.00 / 0.5 |
-| P4-4 | `amount < 100` | `from >= 1000` | `to >= 1000` | 0.0025 | 50.00 / 1500.00 / 1500.00 / 0.25 |
+| P4-1 | `amount < 100` | `from < 1000` | `to < 1000` | 0.002 | 50.00 / 500.00 / 500.00 / 0.1 |
+| P4-2 | `amount < 100` | `from < 1000` | `to >= 1000` | 0.001 | 50.00 / 500.00 / 1500.00 / 0.05 |
+| P4-3 | `amount < 100` | `from >= 1000` | `to < 1000` | 0.01 | 50.00 / 1500.00 / 500.00 / 0.5 |
+| P4-4 | `amount < 100` | `from >= 1000` | `to >= 1000` | 0.005 | 50.00 / 1500.00 / 1500.00 / 0.25 |
 | P4-5 | `amount >= 100` | `from < 1000` | `to < 1000` | 0.0005 | 100.00 / 500.00 / 500.00 / 0.05 |
 | P4-6 | `amount >= 100` | `from < 1000` | `to >= 1000` | 0.00025 | 100.00 / 500.00 / 1500.00 / 0.025 |
 | P4-7 | `amount >= 100` | `from >= 1000` | `to < 1000` | 0.0025 | 100.00 / 1500.00 / 500.00 / 0.25 |
 | P4-8 | `amount >= 100` | `from >= 1000` | `to >= 1000` | 0.00125 | 100.00 / 1500.00 / 1500.00 / 0.125 |
 
 ### Person4 (Transfer fees, Non-Student) JUnit Test Cases
-
 
 | Test | Amount | From balance | To balance | Expected fee percentage | Expected fee | Actual Fee | Basis path | Result |
 |---|---|---|---|---|---|---|---|---:|
