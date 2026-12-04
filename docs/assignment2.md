@@ -50,7 +50,7 @@ The local deposit test run executed eight tests: seven passed, one failed, and n
 
 | Failing test | Suspected fault | Justification |
 |---|---|---|
-| DEP-4: `d4studentLowAmountLowBalance` | `bank/utils/FeesCalculator.java`, `calculateDepositInterest`, line 50: `interestPercentage = 0.002;` | The specification requires interest rate of 0.0 for a student depositing amount <= 100 with a balance <= 5000, but this assignment produces interest fee of `50 × 0.002 = 0.10` instead of `0.00`. |
+| DEP-4: `dp4studentLowAmountLowBalance` | `bank/utils/FeesCalculator.java`, `calculateDepositInterest`, line 50: `interestPercentage = 0.002;` | The specification requires interest rate of 0.0 for a student depositing amount <= 100 with a balance <= 5000, but this assignment produces interest fee of `50 × 0.002 = 0.10` instead of `0.00`. |
 
 ### JaCOCO Coverage
 
