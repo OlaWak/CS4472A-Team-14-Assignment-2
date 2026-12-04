@@ -40,6 +40,8 @@ class FeesCalculatorTest {
 
 	void transferBasisPathNonStudentTest(double amount, double fromBalance, double toBalance, double expectedFee) {
 		assertEquals(expectedFee, calculator.calculateTransferFee(amount, fromBalance, toBalance, false), 0.000001);
+
+	}
   
 	@ParameterizedTest(name = "student transfer path {index}: amount={0}, from={1}, to={2}")
 	@CsvSource({
