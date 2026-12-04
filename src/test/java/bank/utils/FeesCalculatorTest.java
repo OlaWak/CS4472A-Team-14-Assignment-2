@@ -35,11 +35,11 @@ class FeesCalculatorTest {
 		"100.00, 500.00, 500.00, 0.1",
 		"100.00, 500.00, 1500.00, 0.05",
 		"100.00, 1500.00, 500.00, 0.5",
-		"100.00, 500.00, 1500.00, 0.25"
+		"100.00, 1500.00, 1500.00, 0.25"
 	})
 
 	void transferBasisPathNonStudentTest(double amount, double fromBalance, double toBalance, double expectedFee) {
-		assertEquals(expectedFee, calculator.calculateTransferFee(amount, fromBalance, toBalance, false));
+		assertEquals(expectedFee, calculator.calculateTransferFee(amount, fromBalance, toBalance, false), 0.000001);
 	}
 
 }
