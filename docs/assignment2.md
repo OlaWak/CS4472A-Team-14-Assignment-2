@@ -67,11 +67,11 @@ each test covers.
 
 | Test case | Amount ($) | Balance ($) | Student | Day | Spec rule | Expected fee ($) | Slice element |
 |---|---:|---:|:---:|---|---|---:|---|
-| W1: w1StudentWeekend | 370 | 1,750 | Yes | Saturday | Student weekend: 0% | 0.00 | Student weekend: feePercentage = 0.0 |
-| W2: w2StudentWeekday | 370 | 1,750 | Yes | Tuesday | Student weekday: 0.1% | 0.37 | Student weekday: feePercentage = 0.001 |
-| W3: w3NonStudentLowBalance | 370 | 800 | No | Tuesday | Balance below $1,000: 0.2% | 0.74 | Low balance: feePercentage = 0.002 |
-| W4: w4NonStudentMiddleBalance | 370 | 2,400 | No | Tuesday | Balance $1,000 to below $10,000: 0.1% | 0.37 | Middle balance: feePercentage = 0.001 |
-| W5: w5NonStudentHighBalance | 370 | 12,500 | No | Tuesday | Balance above $10,000: 0% | 0.00 | High balance: feePercentage = 0.0 |
+| studentWeekend | 370 | 1,750 | Yes | Saturday | Student weekend: 0% | 0.00 | Student weekend: feePercentage = 0.0 |
+| studentWeekday | 370 | 1,750 | Yes | Tuesday | Student weekday: 0.1% | 0.37 | Student weekday: feePercentage = 0.001 |
+| nonStudentLowBalance | 370 | 800 | No | Tuesday | Balance below $1,000: 0.2% | 0.74 | Low balance: feePercentage = 0.002 |
+| nonStudentMiddleBalance | 370 | 2,400 | No | Tuesday | Balance $1,000 to below $10,000: 0.1% | 0.37 | Middle balance: feePercentage = 0.001 |
+| nonStudentHighBalance | 370 | 12,500 | No | Tuesday | Balance above $10,000: 0% | 0.00 | High balance: feePercentage = 0.0 |
 
 **Test results**
 
@@ -81,22 +81,31 @@ violations.
 
 | Test case | Local result |
 |---|---|
-| W1: w1StudentWeekend | Passed |
-| W2: w2StudentWeekday | Passed |
-| W3: w3NonStudentLowBalance | Passed |
-| W4: w4NonStudentMiddleBalance | Passed |
-| W5: w5NonStudentHighBalance | Passed |
+| studentWeekend | Passed |
+| studentWeekday | Passed |
+| nonStudentLowBalance | Passed |
+| nonStudentMiddleBalance | Passed |
+| nonStudentHighBalance | Passed |
 
-**Fixes**
+**Coverage**
 
-None of the withdrawal tests failed locally, and no production code was changed.
+Running only WithdrawalFeeSliceTest, the JaCoCo report for
+calculateWithdrawalFee shows 100% instruction coverage, 11 of 11 lines covered,
+and 9 of 10 branches covered (90%). The missed branch is the Sunday half of the
+weekend condition: studentWeekend uses Saturday, so `dayOfWeek == Calendar.SUNDAY` is never
+evaluated. Statement coverage of the slice is therefore complete.
 
-| Fault | Fix (file, method) | Tests now passing |
+**Fault localization**
+
+The test cases came from program slicing on FinalUse(fee) followed by statement
+coverage of the slice. Each test traces to the withdrawal fee rule shown in the
+Spec rule column of the test-case table.
+
+| Failing test | Suspected fault (file, method, line) | One-line justification |
 |---|---|---|
-| None identified | None | Not applicable; no fix was made. |
+| None (none of the five withdrawal tests is expected to fail) | None in FeesCalculator.java, calculateWithdrawalFee | Each of the five feePercentage assignments in the slice (lines 13, 15, 19, 21, 23) matches its rule in the Assignment 2 withdrawal specification, and the boundaries agree (a balance of exactly $1,000 gets 0.1%), so every statement in the slice gives the expected fee. |
 
 **Failure log**
 
 There were no local withdrawal test failures, so no failure ID, discovery time,
-or diagnosis time was recorded. If a withdrawal test fails in CI, its details
-and actual testing and diagnosis times can be added for Assignment 3.
+or diagnosis time was recorded.

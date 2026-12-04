@@ -12,37 +12,37 @@ class WithdrawalFeeSliceTest {
 
 	private final FeesCalculator calculator = new FeesCalculator();
 
-	// W1: student weekend; feePercentage = 0.0 (line 13).
+	// student pulling cash on a Saturday, should hit line 13 and pay nothing
 	@Test
-	void w1StudentWeekend() {
+	void studentWeekend() {
 		double actual = calculator.calculateWithdrawalFee(370.00, 1750.00, true, Calendar.SATURDAY);
 		assertEquals(0.0, actual, 1e-9);
 	}
 
-	// W2: student weekday; feePercentage = 0.001.
+	// same student but on a Tuesday, goes to line 15 so it's 0.1%
 	@Test
-	void w2StudentWeekday() {
+	void studentWeekday() {
 		double actual = calculator.calculateWithdrawalFee(370.00, 1750.00, true, Calendar.TUESDAY);
 		assertEquals(0.37, actual, 1e-9);
 	}
 
-	// W3: non-student, balance below 1000; feePercentage = 0.002.
+	// non-student under $1,000, goes to line 19 for the 0.2% fee
 	@Test
-	void w3NonStudentLowBalance() {
+	void nonStudentLowBalance() {
 		double actual = calculator.calculateWithdrawalFee(370.00, 800.00, false, Calendar.TUESDAY);
 		assertEquals(0.74, actual, 1e-9);
 	}
 
-	// W4: non-student, balance between 1000 and 10000; feePercentage = 0.001.
+	// non-student somewhere between $1,000 and $10,000, line 21 gives 0.1%
 	@Test
-	void w4NonStudentMiddleBalance() {
+	void nonStudentMiddleBalance() {
 		double actual = calculator.calculateWithdrawalFee(370.00, 2400.00, false, Calendar.TUESDAY);
 		assertEquals(0.37, actual, 1e-9);
 	}
 
-	// W5: non-student, balance above 10000; feePercentage = 0.0.
+	// non-student with a big balance over $10,000, line 23 means no fee
 	@Test
-	void w5NonStudentHighBalance() {
+	void nonStudentHighBalance() {
 		double actual = calculator.calculateWithdrawalFee(370.00, 12500.00, false, Calendar.TUESDAY);
 		assertEquals(0.0, actual, 1e-9);
 	}
