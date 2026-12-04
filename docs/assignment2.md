@@ -91,9 +91,12 @@ violations.
 
 Running only WithdrawalFeeSliceTest, the JaCoCo report for
 calculateWithdrawalFee shows 100% instruction coverage, 11 of 11 lines covered,
-and 9 of 10 branches covered (90%). The missed branch is the Sunday half of the
-weekend condition: studentWeekend uses Saturday, so `dayOfWeek == Calendar.SUNDAY` is never
-evaluated. Statement coverage of the slice is therefore complete.
+and 9 of 10 branches covered (90%). The missed branch is the true outcome of
+`dayOfWeek == Calendar.SUNDAY`. studentWeekday evaluates it as false, but no
+test uses Sunday, so it is never true. The Saturday comparison is covered both
+ways. Statement coverage of the slice is still complete, because a Sunday case
+would run the same `feePercentage = 0.0` statement that studentWeekend already
+covers.
 
 **Fault localization**
 
